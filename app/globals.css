@@ -137,3 +137,90 @@
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.15) #022c22;
 }
+
+/* Members Marquee — pure GPU compositor animation */
+@keyframes members-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+.members-marquee-viewport {
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  contain: layout style;
+}
+
+.members-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: members-marquee-scroll 28s linear infinite;
+}
+
+.members-marquee-card {
+  transition:
+    transform 260ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 220ms ease;
+}
+
+.members-marquee-card-frame {
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.members-marquee-card-img {
+  transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .members-marquee-viewport:has(.members-marquee-card:hover) .members-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .members-marquee-viewport:has(.members-marquee-card:hover) .members-marquee-card:not(:hover) {
+    opacity: 0.65;
+  }
+
+  .members-marquee-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .members-marquee-card:hover .members-marquee-card-frame {
+    border-color: rgba(52, 211, 153, 0.45);
+    box-shadow: 0 18px 40px -12px rgba(16, 185, 129, 0.25);
+  }
+
+  .members-marquee-card:hover .members-marquee-card-img {
+    transform: scale(1.04);
+  }
+}
+
+.members-marquee-viewport:has(.members-marquee-card:focus-visible) .members-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .members-marquee-track {
+    animation: none;
+    will-change: auto;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .members-marquee-card {
+    margin-right: 0;
+  }
+
+  .members-marquee-viewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
