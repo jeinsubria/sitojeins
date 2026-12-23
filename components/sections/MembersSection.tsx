@@ -4,17 +4,18 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
 const boardMembers = [
-  { name: 'Riccardo Cavarretta', role: 'Presidente', image: '/images/team/riccardo-cavarretta.jpg' },
-  { name: 'Gabriele Fossati', role: 'International Manager', image: '/images/team/gabriele.jpg' },
-  { name: 'Kseniia Skorokyrzha', role: 'Segretaria Generale', image: '/images/team/kseniia-skorokyrzha.jpg' },
-  { name: 'Marco Toni', role: 'Tesoriere', image: '/images/team/marco-toni.jpg' },
+  { name: 'Riccardo Cavarretta', role: 'Presidente', image: '/images/team/riccardo-cavarretta.jpg', objectPosition: '50% 15%' },
+  { name: 'Gabriele Fossati', role: 'Vice Presidente', image: '/images/team/gabriele.jpg', objectPosition: '50% 25%' },
+  { name: 'Luis Torres', role: 'International Manager', image: '/images/team/luis-torres.jpg', objectPosition: '50% 35%' },
+  { name: 'Gabriel', role: 'Segretario Generale', image: '/images/team/gabriel.jpg', objectPosition: '50% 65%' },
+  { name: 'Basmala', role: 'Tesoriere', image: '/images/team/basmala.jpg', objectPosition: '58% 25%' },
 ]
 
 const managers = [
   { name: 'Matteo Di Liberto', department: 'Responsabile IT', image: '/images/team/matteo-di-liberto.jpg' },
-  { name: 'Luis Torres', department: 'Responsabile Risorse Umane & Audit', image: '/images/team/luis-torres.jpg' },
+  { name: 'Michele', department: 'Responsabile HR', image: '/images/team/michele.jpg' },
   { name: 'Valentina Marchio', department: 'Responsabile Commerciale & Legale', image: '/images/team/valentina-marchio.jpg' },
-  { name: 'Aurora Cecco', department: 'Responsabile Marketing & Comunicazione', image: '/images/team/aurora-cecco.jpg' },
+  { name: '', department: 'Responsabile Marketing & Comunicazione', image: '' },
 ]
 
 export default function MembersSection() {
@@ -62,7 +63,8 @@ export default function MembersSection() {
                       <img 
                         src={member.image} 
                         alt={member.name} 
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover"
+                        style={{ objectPosition: member.objectPosition || 'top' }}
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center text-neutral-600 font-light">
@@ -124,7 +126,9 @@ export default function MembersSection() {
                   )}
                 </div>
                 <div className="text-center">
-                  <h4 className="text-xl font-bold text-white">{manager.name}</h4>
+                  {manager.name && (
+                    <h4 className="text-xl font-bold text-white">{manager.name}</h4>
+                  )}
                   <p className="text-insubria-400 text-sm font-medium">{manager.department}</p>
                 </div>
               </div>
