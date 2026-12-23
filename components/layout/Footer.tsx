@@ -40,7 +40,7 @@ export default async function Footer() {
   const linkedin  = linkedinContact?.value  || FALLBACK_CONTACTS.linkedin
 
   return (
-    <footer className="bg-neutral-950 border-t border-white/10 relative overflow-hidden">
+    <footer className="bg-neutral-950 border-t border-white/10 relative z-10 overflow-hidden">
       {/* Glow effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-insubria-500/50 to-transparent"></div>
       

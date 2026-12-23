@@ -138,7 +138,42 @@
   scrollbar-color: rgba(255, 255, 255, 0.15) #022c22;
 }
 
-/* Members Marquee — pure GPU compositor animation */
+/* Members Timeline — pure GPU reveal & reactive nodes */
+.member-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 520ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.member-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.timeline-node-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #022c22;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transform: scale3d(0.85, 0.85, 1);
+  transition:
+    transform 260ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.timeline-node[data-reached="true"] .timeline-node-dot {
+  background-color: #ffffff;
+  border-color: #34d399;
+  transform: scale3d(1, 1, 1);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.24), 0 0 14px rgba(52, 211, 153, 0.45);
+}
+
+/* Members Marquee — pure GPU compositor animation (zero mask-image render pass) */
 @keyframes members-marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -149,17 +184,16 @@
 }
 
 .members-marquee-viewport {
-  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-  contain: layout style;
+  contain: layout style paint;
 }
 
 .members-marquee-track {
   display: flex;
   width: max-content;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
-  animation: members-marquee-scroll 28s linear infinite;
+  animation: members-marquee-scroll 30s linear infinite;
 }
 
 .members-marquee-card {
@@ -188,16 +222,16 @@
   }
 
   .members-marquee-card:hover {
-    transform: translateY(-4px);
+    transform: translate3d(0, -4px, 0);
   }
 
   .members-marquee-card:hover .members-marquee-card-frame {
     border-color: rgba(52, 211, 153, 0.45);
-    box-shadow: 0 18px 40px -12px rgba(16, 185, 129, 0.25);
+    box-shadow: 0 18px 40px -12px rgba(16, 185, 129, 0.28);
   }
 
   .members-marquee-card:hover .members-marquee-card-img {
-    transform: scale(1.04);
+    transform: scale3d(1.04, 1.04, 1);
   }
 }
 
@@ -206,6 +240,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .member-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .timeline-node-dot {
+    background-color: #ffffff;
+    border-color: #34d399;
+    transform: none;
+    transition: none;
+  }
+
   .members-marquee-track {
     animation: none;
     will-change: auto;
@@ -217,10 +264,5 @@
 
   .members-marquee-card {
     margin-right: 0;
-  }
-
-  .members-marquee-viewport {
-    mask-image: none;
-    -webkit-mask-image: none;
   }
 }

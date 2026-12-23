@@ -16,10 +16,16 @@ export default function Navbar() {
   const navContainerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    let lastScrolled = window.scrollY > 20
+    setScrolled(lastScrolled)
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      const next = window.scrollY > 20
+      if (next !== lastScrolled) {
+        lastScrolled = next
+        setScrolled(next)
+      }
     }
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -54,7 +60,7 @@ export default function Navbar() {
 
   return (
     <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-5xl px-4 transition-all duration-300">
-      <nav className={`transition-all duration-500 rounded-full border border-white/10 backdrop-blur-xl ${scrolled ? 'bg-neutral-950/80 shadow-glass' : 'bg-neutral-950/40'}`}>
+      <nav className={`transition-[background-color,box-shadow] duration-500 rounded-full border border-white/10 backdrop-blur-md ${scrolled ? 'bg-neutral-950/85 shadow-glass' : 'bg-neutral-950/45'}`}>
         <div className="px-4 sm:px-6">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
