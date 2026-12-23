@@ -14,7 +14,6 @@ const managers = [
   { name: 'Matteo Di Liberto', department: 'Responsabile IT', image: '/images/team/matteo-di-liberto.jpg' },
   { name: 'Michele', department: 'Responsabile HR', image: '/images/team/michele.jpg' },
   { name: 'Valentina Marchio', department: 'Responsabile Commerciale & Legale', image: '/images/team/valentina-marchio.jpg' },
-  { name: '', department: 'Responsabile Marketing & Comunicazione', image: '' },
 ]
 
 export default function MembersSection() {
@@ -233,7 +232,7 @@ export default function MembersSection() {
 
   const carouselItems =
     carouselReady && !reducedMotion
-      ? [...managers, ...managers, ...managers]
+      ? [...managers, ...managers, ...managers, ...managers]
       : managers
 
   return (
